@@ -5,7 +5,7 @@ Digitální vizitka a rychlý rozcestník vytvořený od základu jako lehký, r
 ## 🚀 Live Demo
 
 * **Vizitka:** [martinpiloprace-glitch.github.io/business-card-pro-firmu/](https://martinpiloprace-glitch.github.io/business-card-pro-firmu/)
-* **Životopis:** [martinpiloprace-glitch.github.io/CV-pro-firmu/](https://martinpiloprace-glitch.github.io/CV-pro-firmu/)
+
 
 ## ✨ Vlastnosti
 
