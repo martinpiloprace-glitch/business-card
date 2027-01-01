@@ -1,20 +1,246 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martin Pilo – Vizitka</title>
+<style>
+:root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --border: #e2e8f0;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 680px;
+}
+
+.business-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.business-card:hover,
+.business-card:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px rgba(2, 132, 199, 0.14);
+    outline: none;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.role {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.98rem;
+}
+
+.badge {
+    flex-shrink: 0;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+.card-hint {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.projects-panel {
+    margin-top: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.projects-header h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.close-btn {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.project-link {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.project-link:hover {
+    border-color: var(--accent);
+    background: #f0f9ff;
+}
+
+.project-link strong {
+    font-size: 1rem;
+}
+
+.project-link span {
+    font-size: 0.86rem;
+    color: var(--muted);
+}
+</style>
 </head>
 <body>
-  <!-- Místo prostého divu použijeme <a>, aby byla celá karta klikatelná -->
-  <a href="https://martinpiloprace-glitch.github.io/" class="business-card-link">
-    <div class="business-card">
-      <h1>Martin Pilo</h1>
-      <p class="role">Junior Developer</p>
-      <p class="location">📍 Brno, CZ</p>
-      <span class="click-hint">Kliknutím zobrazíte portfolio</span>
-    </div>
-  </a>
-  <div class="glow-orb" id="orb"></div>
+<main class="wrap">
+    <article
+        id="biz-card"
+        class="business-card"
+        role="button"
+        tabindex="0"
+        aria-expanded="false"
+        aria-controls="projects-panel"
+    >
+        <div class="card-top">
+            <div>
+                <h1 class="name">Martin Pilo</h1>
+                <p class="role">Junior IT developer · Webové aplikace, PWA, CAD &amp; 3D tisk</p>
+            </div>
+            <span class="badge">Brno</span>
+        </div>
+
+        <div class="card-hint">
+            <span id="toggle-label">Kliknutím zobrazíš projekty</span>
+            <span id="toggle-icon" aria-hidden="true">+</span>
+        </div>
+    </article>
+
+    <section id="projects-panel" class="projects-panel" hidden>
+        <div class="projects-header">
+            <h2>Projekty</h2>
+            <button id="close-projects" class="close-btn" type="button" aria-label="Zavřít projekty">✕</button>
+        </div>
+
+        <div class="projects-grid">
+            <a class="project-link" href="https://martinpiloprace-glitch.github.io/pujcovna-firma/" target="_blank" rel="noopener">
+                <strong>Půjčovna nářadí</strong>
+                <span>Katalog, ARES, kalkulačka, lokální admin</span>
+            </a>
+            <a class="project-link" href="https://martinpiloprace-glitch.github.io/CV-pro-firmu/" target="_blank" rel="noopener">
+                <strong>Životopis</strong>
+                <span>Přehled dovedností a praxe</span>
+            </a>
+            <a class="project-link" href="https://martinpiloprace-glitch.github.io/QuickSpeech-ABC-firma/" target="_blank" rel="noopener">
+                <strong>QuickSpeech ABC</strong>
+                <span>PWA slovník amerického slangu</span>
+            </a>
+            <a class="project-link" href="https://martinpiloprace-glitch.github.io/Terminomat/" target="_blank" rel="noopener">
+                <strong>Termínomat</strong>
+                <span>Offline PWA na úkoly, fotky a OCR</span>
+            </a>
+        </div>
+    </section>
+</main>
+
+<script>
+(() => {
+    const card = document.getElementById('biz-card');
+    const panel = document.getElementById('projects-panel');
+    const closeBtn = document.getElementById('close-projects');
+    const label = document.getElementById('toggle-label');
+    const icon = document.getElementById('toggle-icon');
+
+    if (!card || !panel) return;
+
+    function setOpen(open) {
+        panel.hidden = !open;
+        card.setAttribute('aria-expanded', String(open));
+        if (label) label.textContent = open ? 'Kliknutím skryješ projekty' : 'Kliknutím zobrazíš projekty';
+        if (icon) icon.textContent = open ? '−' : '+';
+    }
+
+    card.addEventListener('click', () => setOpen(panel.hidden));
+
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setOpen(panel.hidden);
+        }
+    });
+
+    closeBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(false);
+    });
+})();
+</script>
 </body>
 </html>
