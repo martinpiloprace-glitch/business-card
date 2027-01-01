@@ -1,16 +1,13 @@
-1. Klonujte tento repozitář:
-
-```bash
-git clone [https://github.com/martinpiloprace-glitch/business-card.git](https://github.com/martinpiloprace-glitch/business-card.git)
 # Business Card
 
 Digitální vizitka a rychlý rozcestník (HTML5, CSS3).
 
-## Odkazy
-- **GitHub Pages:** https://martinpiloprace-glitch.github.io/business-card/
-- **GitHub repozitář:** https://github.com/martinpiloprace-glitch/business-card
+[Spustit vizitku](https://martinpiloprace-glitch.github.io/business-card-pro-firmu/)
 
-## Spuštění lokálně
+## Odkazy
+- **GitHub repozitář:** https://github.com/martinpiloprace-glitch/business-card-pro-firmu
+
+## Lokální spuštění
 ```bash
-git clone [https://github.com/martinpiloprace-glitch/business-card.git](https://github.com/martinpiloprace-glitch/business-card.git)
-cd business-card
+git clone [https://github.com/martinpiloprace-glitch/business-card-pro-firmu.git](https://github.com/martinpiloprace-glitch/business-card-pro-firmu.git)
+cd business-card-pro-firmu
