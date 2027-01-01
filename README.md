@@ -1,13 +1,24 @@
-# Business Card
+# 🪪 Digitální vizitka – Martin Pilo
 
-Digitální vizitka a rychlý rozcestník (HTML5, CSS3).
+Digitální vizitka a rychlý rozcestník vytvořený od základu jako lehký, responzivní jednostránkový web.
 
-[Spustit vizitku](https://martinpiloprace-glitch.github.io/business-card-pro-firmu/)
+## 🚀 Live Demo
 
-## Odkazy
-- **GitHub repozitář:** https://github.com/martinpiloprace-glitch/business-card-pro-firmu
+* **Vizitka:** [martinpiloprace-glitch.github.io/business-card-pro-firmu/](https://martinpiloprace-glitch.github.io/business-card-pro-firmu/)
+* **Životopis:** [martinpiloprace-glitch.github.io/CV-pro-firmu/](https://martinpiloprace-glitch.github.io/CV-pro-firmu/)
 
-## Lokální spuštění
-```bash
-git clone [https://github.com/martinpiloprace-glitch/business-card-pro-firmu.git](https://github.com/martinpiloprace-glitch/business-card-pro-firmu.git)
-cd business-card-pro-firmu
+## ✨ Vlastnosti
+
+* Rychlý přehled odkazů a profilů
+* Responzivní zobrazení pro mobil i desktop
+* Čisté HTML a CSS bez externích závislostí
+
+## 🛠️ Technologie
+
+* HTML5
+* CSS3
+* GitHub Pages
+
+## 📜 Licence
+
+GNU AGPLv3 (viz soubor `LICENSE`).
